@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { Navbar } from "@/components/Navbar";
 import { Hero } from "@/components/Hero";
 import { WorkSection } from "@/components/WorkSection";
@@ -7,6 +8,11 @@ import { AboutSection } from "@/components/AboutSection";
 import { Footer } from "@/components/Footer";
 
 function App() {
+  useEffect(() => {
+    // Scroll to top on page load/refresh
+    window.scrollTo(0, 0);
+  }, []);
+
   return (
     <div className="min-h-screen bg-background text-foreground">
       <Navbar />
