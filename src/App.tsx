@@ -1,0 +1,25 @@
+import { Navbar } from "@/components/Navbar";
+import { Hero } from "@/components/Hero";
+import { WorkSection } from "@/components/WorkSection";
+import { TerminalSection } from "@/components/TerminalSection";
+import { GitHubTerminal } from "@/components/GitHubTerminal";
+import { AboutSection } from "@/components/AboutSection";
+import { Footer } from "@/components/Footer";
+
+function App() {
+  return (
+    <div className="min-h-screen bg-background text-foreground">
+      <Navbar />
+      <main>
+        <Hero />
+        <WorkSection />
+        <TerminalSection />
+        <GitHubTerminal />
+        <AboutSection />
+      </main>
+      <Footer />
+    </div>
+  );
+}
+
+export default App;
