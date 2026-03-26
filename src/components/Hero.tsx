@@ -38,7 +38,7 @@ export function Hero() {
           initial="hidden"
           animate="visible"
           variants={fadeUp}
-          className="text-sm font-mono text-white/30 uppercase tracking-[0.25em] mb-4"
+          className="text-sm font-mono text-white/30 tracking-[0.25em] mb-4"
         >
           Devansh Gupta · @igdevansh09
         </motion.p>
