@@ -51,11 +51,11 @@ const HELP_TEXT: OutputLine[] = [
 ];
 
 function formatDate(iso: string) {
-  return new Date(iso).toLocaleDateString("en-US", {
-    year: "numeric",
-    month: "short",
-    day: "numeric",
-  });
+  const d = new Date(iso);
+  const day = String(d.getDate()).padStart(2, "0");
+  const month = String(d.getMonth() + 1).padStart(2, "0");
+  const year = d.getFullYear();
+  return `${day}-${month}-${year}`;
 }
 
 function langColor(lang: string | null): string {
@@ -155,11 +155,16 @@ export function GitHubTerminal() {
   const [history, setHistory] = useState<string[]>([]);
   const [histIdx, setHistIdx] = useState(-1);
   const inputRef = useRef<HTMLInputElement>(null);
-  const bottomRef = useRef<HTMLDivElement>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    bottomRef.current?.scrollIntoView({ behavior: "smooth" });
-  }, [output, loading]);
+  if (containerRef.current) {
+    containerRef.current.scrollTo({
+      top: containerRef.current.scrollHeight,
+      behavior: "smooth"
+    });
+  }
+}, [output, loading]);
 
   const pushLines = useCallback((lines: OutputLine[]) => {
     setOutput((prev) => [...prev, ...lines]);
@@ -332,6 +337,7 @@ export function GitHubTerminal() {
             </div>
 
             <div
+              ref={containerRef}
               className="p-4 h-96 overflow-y-auto scrollbar-thin font-mono bg-black/40"
               onClick={() => inputRef.current?.focus()}
             >
@@ -370,7 +376,7 @@ export function GitHubTerminal() {
                   className="flex-1 bg-transparent text-white/80 text-xs font-mono outline-none placeholder:text-white/15 caret-emerald-400"
                 />
               </div>
-              <div ref={bottomRef} />
+              
             </div>
 
             <div className="px-4 py-3 border-t border-white/5 bg-white/[0.02] flex flex-wrap gap-2">
