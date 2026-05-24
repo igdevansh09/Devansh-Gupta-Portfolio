@@ -5,6 +5,7 @@ import { WorkSection } from "@/components/WorkSection";
 import { TerminalSection } from "@/components/TerminalSection";
 import { GitHubTerminal } from "@/components/GitHubTerminal";
 import { AboutSection } from "@/components/AboutSection";
+import { BlogSection } from "@/components/BlogSection";
 import { Footer } from "@/components/Footer";
 
 function App() {
@@ -21,6 +22,7 @@ function App() {
         <WorkSection />
         <TerminalSection />
         <GitHubTerminal />
+        <BlogSection />
         <AboutSection />
       </main>
       <Footer />

@@ -6,6 +6,7 @@ const navLinks = [
   { label: "Stack", href: "#stack" },
   { label: "Terminal", href: "#terminal" },
   { label: "About", href: "#about" },
+  { label: "Blog", href: "#blog" },
 ];
 
 export function Navbar() {

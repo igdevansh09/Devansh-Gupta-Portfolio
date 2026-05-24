@@ -117,7 +117,6 @@ export function Hero() {
         transition={{ delay: 2.2, duration: 1 }}
         className="absolute bottom-8 left-1/2 -translate-x-1/2 text-white/20 font-mono text-xs flex flex-col items-center gap-2"
       >
-        <span>scroll</span>
         <div className="w-px h-8 bg-gradient-to-b from-white/20 to-transparent" />
       </motion.div>
     </section>
