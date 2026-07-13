@@ -54,8 +54,8 @@ const PROJECTS: (ProjectDetail & { tags: string[]; year: string; status: string 
     year: "2026",
     status: "Active",
     githubUrl: "https://github.com/igdevansh09/Loop",
-    demoUrl: "https://youtube.com/shorts/17AIQpRHrjc?si=t6pLO01wU0ib4SO1",
-    apkUrl: "https://github.com/igdevansh09/Loop/releases/download/apps/Loop.apk",
+    demoUrl: "https://youtube.com/shorts/8DR-uTVp00Q?si=oQkI-qy-uLt4wEIb",
+    playStoreUrl: "https://play.google.com/store/apps/details?id=com.igdevansh.loop",
     techStack: [
       { label: "React Native", color: "#61dafb" },
       { label: "TypeScript", color: "#3178c6" },
