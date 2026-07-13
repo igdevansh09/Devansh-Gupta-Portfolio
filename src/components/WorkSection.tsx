@@ -52,7 +52,7 @@ const PROJECTS: (ProjectDetail & { tags: string[]; year: string; status: string 
     period: "2026 – Present",
     tags: ["React Native", "AI/ML", "Supabase pgvector"],
     year: "2026",
-    status: "Active",
+    status: "Production",
     githubUrl: "https://github.com/igdevansh09/Loop",
     demoUrl: "https://youtube.com/shorts/8DR-uTVp00Q?si=oQkI-qy-uLt4wEIb",
     playStoreUrl: "https://play.google.com/store/apps/details?id=com.igdevansh.loop",
