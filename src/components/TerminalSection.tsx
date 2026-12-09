@@ -4,7 +4,6 @@ const skills = [
   { name: "React Native", category: "Languages & Mobile", color: "#61dafb", detail: "Cross-platform mobile apps with Expo and React Native." },
   { name: "TypeScript", category: "Languages & Mobile", color: "#3178c6", detail: "Type-safe applications with strict TypeScript." },
   { name: "C++", category: "Languages & Mobile", color: "#00b4ff", detail: "Data structures, algorithms, and competitive programming." },
-  { name: "Kotlin", category: "Languages & Mobile", color: "#7f52ff", detail: "Native Android application development." },
   { name: "Supabase", category: "Database & Backend", color: "#3ecf8e", detail: "Postgres, authentication, and edge functions." },
   { name: "Firebase", category: "Database & Backend", color: "#ffca28", detail: "Cloud Functions, Firestore, and push notifications." },
   { name: "Convex", category: "Database & Backend", color: "#f97316", detail: "Reactive backend functions and real-time data." },
