@@ -46,8 +46,8 @@ function StaticNetworkFallback() {
             y1={`${nodes[a][1]}%`}
             x2={`${nodes[b][0]}%`}
             y2={`${nodes[b][1]}%`}
-            stroke="#2244aa"
-            strokeOpacity="0.2"
+            stroke="#94a3b8"
+            strokeOpacity="0.14"
             strokeWidth="0.8"
           />
         ))}
@@ -56,9 +56,9 @@ function StaticNetworkFallback() {
             key={i}
             cx={`${x}%`}
             cy={`${y}%`}
-            r="2.5"
-            fill="#4488ff"
-            opacity="0.35"
+            r="2"
+            fill="#e4e4e7"
+            opacity="0.32"
           />
         ))}
       </svg>
@@ -66,7 +66,7 @@ function StaticNetworkFallback() {
         className="absolute inset-0"
         style={{
           background:
-            "radial-gradient(ellipse 80% 60% at 50% 50%, transparent 35%, hsl(240,10%,4%) 100%)",
+            "radial-gradient(ellipse 75% 58% at 50% 50%, transparent 25%, #09090b 100%)",
         }}
       />
     </div>
@@ -108,7 +108,7 @@ export function HeroCanvas() {
         className="absolute inset-0"
         style={{
           background:
-            "radial-gradient(ellipse 80% 60% at 50% 50%, transparent 40%, hsl(240,10%,4%) 100%)",
+            "radial-gradient(ellipse 78% 58% at 50% 50%, transparent 28%, #09090b 100%)",
         }}
       />
     </div>

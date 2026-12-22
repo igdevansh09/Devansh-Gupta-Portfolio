@@ -10,12 +10,15 @@ import { Footer } from "@/components/Footer";
 
 function App() {
   useEffect(() => {
-    // Scroll to top on page load/refresh
     window.scrollTo(0, 0);
   }, []);
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="min-h-screen bg-background text-foreground relative overflow-x-clip">
+      <div className="ambient-orb ambient-orb-1" aria-hidden="true" />
+      <div className="ambient-orb ambient-orb-2" aria-hidden="true" />
+      <div className="ambient-orb ambient-orb-3" aria-hidden="true" />
+
       <Navbar />
       <main>
         <Hero />

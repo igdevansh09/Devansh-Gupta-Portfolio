@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { ArrowUpRight } from "lucide-react";
 
 const BLOGS = [
   {
@@ -23,134 +24,77 @@ const BLOGS = [
   },
 ];
 
-const containerVariants = {
-  hidden: {},
-  visible: { transition: { staggerChildren: 0.12 } },
-};
-
-const itemVariants = {
-  hidden: { opacity: 0, y: 32 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] },
-  },
-};
-
 export function BlogSection() {
   return (
-    <section id="blog" className="py-32 px-6">
-      <div className="max-w-4xl mx-auto">
+    <section id="blog" className="py-28 px-6 border-t border-white/[0.06]">
+      <div className="max-w-5xl mx-auto">
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
+          initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.6 }}
-          className="mb-16"
+          viewport={{ once: true, margin: "-80px" }}
+          transition={{ duration: 0.55 }}
+          className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12"
         >
-          <span className="text-xs font-mono text-blue-400/60 uppercase tracking-widest block mb-3">
-            Writing
-          </span>
-          <h2 className="text-4xl font-bold text-white mb-4">Latest Blogs</h2>
-          <p className="text-white/40 text-lg max-w-xl">
-            Thoughts on software engineering, React Native, and full-stack
-            development.
-          </p>
-        </motion.div>
+          <div>
+            <p className="text-sm text-zinc-500 mb-2">Writing</p>
+            <h2 className="text-3xl sm:text-4xl font-semibold tracking-[-0.025em] text-zinc-100">
+              Articles
+            </h2>
+          </div>
 
-        <div className="relative">
-          <div className="absolute left-0 top-0 bottom-0 w-px bg-gradient-to-b from-transparent via-white/10 to-transparent ml-4 hidden sm:block" />
-
-          <motion.div
-            variants={containerVariants}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-80px" }}
-            className="space-y-6"
-          >
-            {BLOGS.map((blog, index) => (
-              <motion.div key={blog.url} variants={itemVariants}>
-                <div className="sm:pl-12 relative">
-                  <div className="absolute left-0 top-6 w-8 h-8 rounded-full glass border border-white/10 flex items-center justify-center hidden sm:flex bg-background">
-                    <span className="text-xs font-mono text-white/30">
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
-                  </div>
-
-                  <a
-                    href={blog.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="block p-6 rounded-xl glass border border-white/8 hover:border-white/16 transition-all duration-300 hover:bg-white/[0.02] group"
-                  >
-                    <div className="flex items-start justify-between mb-4">
-                      <div className="flex-1">
-                        <h3 className="text-lg font-semibold text-white group-hover:text-blue-400 transition-colors">
-                          {blog.title}
-                        </h3>
-                        <p className="text-sm text-white/40 mt-1">
-                          {blog.subtitle}
-                        </p>
-                      </div>
-                    </div>
-
-                    <div className="flex flex-wrap gap-2 mb-5">
-                      {blog.tags.map((tag) => (
-                        <span
-                          key={tag}
-                          className="text-xs font-mono px-2 py-0.5 rounded text-white/40 bg-white/4 border border-white/8"
-                        >
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-
-                    <div className="flex flex-wrap items-center gap-3 pt-4 border-t border-white/5">
-                      <span className="flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-white/5 border border-white/12 text-white/50 group-hover:text-white/80 group-hover:bg-white/10 group-hover:border-white/20 text-xs font-mono transition-all">
-                        <svg
-                          xmlns="http://www.w3.org/2000/svg"
-                          width="11"
-                          height="11"
-                          viewBox="0 0 24 24"
-                          fill="currentColor"
-                        >
-                          <path d="M22.351 8.019l-7.103-7.103a3.189 3.189 0 00-4.496 0L3.649 8.019a3.189 3.189 0 000 4.496l7.103 7.103a3.189 3.189 0 004.496 0l7.103-7.103a3.189 3.189 0 000-4.496zM12 15.253a3.253 3.253 0 110-6.506 3.253 3.253 0 010 6.506z" />
-                        </svg>
-                        Read on Hashnode →
-                      </span>
-                    </div>
-                  </a>
-                </div>
-              </motion.div>
-            ))}
-          </motion.div>
-        </div>
-
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.4 }}
-          className="mt-10 text-center"
-        >
           <a
             href="https://hashnode.com/@igdevansh09"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 text-sm font-mono text-white/30 hover:text-white/60 transition-colors"
+            className="inline-flex items-center gap-1.5 text-sm text-zinc-400 hover:text-zinc-100 transition-colors shrink-0"
           >
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="14"
-              height="14"
-              viewBox="0 0 24 24"
-              fill="currentColor"
-            >
-              <path d="M22.351 8.019l-7.103-7.103a3.189 3.189 0 00-4.496 0L3.649 8.019a3.189 3.189 0 000 4.496l7.103 7.103a3.189 3.189 0 004.496 0l7.103-7.103a3.189 3.189 0 000-4.496zM12 15.253a3.253 3.253 0 110-6.506 3.253 3.253 0 010 6.506z" />
-            </svg>
-            Read more on Hashnode →
+            Read more on Hashnode
+            <ArrowUpRight size={14} />
           </a>
         </motion.div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          {BLOGS.map((blog, index) => (
+            <motion.a
+              key={blog.url}
+              href={blog.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{ duration: 0.45, delay: index * 0.07 }}
+              className="group glass-panel glass-panel-hover rounded-2xl p-6 flex flex-col justify-between"
+            >
+              <div>
+                <div className="flex items-center justify-between mb-4">
+                  <span className="text-xs text-zinc-500">Hashnode</span>
+                  <ArrowUpRight
+                    size={15}
+                    className="text-zinc-500 group-hover:text-zinc-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all"
+                  />
+                </div>
+                <h3 className="text-lg font-semibold text-zinc-100 group-hover:text-white transition-colors leading-snug mb-2.5 tracking-tight">
+                  {blog.title}
+                </h3>
+                <p className="text-sm text-zinc-400 leading-relaxed mb-6">
+                  {blog.subtitle}
+                </p>
+              </div>
+
+              <div className="flex flex-wrap gap-1.5 pt-4 border-t border-white/[0.07]">
+                {blog.tags.map((tag) => (
+                  <span
+                    key={tag}
+                    className="text-[11px] px-2 py-0.5 rounded-md bg-white/[0.045] border border-white/[0.07] text-zinc-300"
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            </motion.a>
+          ))}
+        </div>
       </div>
     </section>
   );

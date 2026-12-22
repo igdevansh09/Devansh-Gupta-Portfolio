@@ -1,105 +1,101 @@
 import { Suspense, lazy } from "react";
 import { motion } from "framer-motion";
+import { ArrowRight, Download } from "lucide-react";
 
 const HeroCanvas = lazy(() =>
   import("./HeroCanvas").then((m) => ({ default: m.HeroCanvas }))
 );
 
 const fadeUp = {
-  hidden: { opacity: 0, y: 32 },
+  hidden: { opacity: 0, y: 20 },
   visible: (i: number) => ({
     opacity: 1,
     y: 0,
-    transition: { delay: i * 0.15, duration: 0.7, ease: [0.16, 1, 0.3, 1] },
+    transition: {
+      delay: i * 0.1,
+      duration: 0.65,
+      ease: [0.16, 1, 0.3, 1] as const,
+    },
   }),
 };
 
 export function Hero() {
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
+    <section className="relative min-h-screen flex items-center justify-center overflow-hidden px-6 pt-24 pb-16">
       <Suspense fallback={null}>
         <HeroCanvas />
       </Suspense>
 
-      <div className="relative z-10 max-w-4xl mx-auto px-6 text-center">
+      <div className="relative z-10 max-w-3xl mx-auto text-center">
         <motion.div
           custom={0}
           initial="hidden"
           animate="visible"
           variants={fadeUp}
-          className="inline-flex items-center gap-2 px-3 py-1 mb-8 rounded-full glass border border-white/8 text-xs font-mono text-white/40 tracking-wider uppercase"
+          className="inline-flex items-center gap-2 px-3.5 py-1.5 mb-8 rounded-full glass-chip text-xs text-zinc-300"
         >
-          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-          Open to opportunities · Delhi, India
+          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+          Delhi, India · Open to opportunities
         </motion.div>
 
-        <motion.p
+        <motion.h1
           custom={1}
           initial="hidden"
           animate="visible"
           variants={fadeUp}
-          className="text-sm font-mono text-white/30 tracking-[0.25em] mb-4"
+          className="text-5xl sm:text-7xl font-semibold tracking-[-0.035em] text-zinc-50 leading-[1.06] mb-6"
         >
-          Devansh Gupta · @igdevansh09
-        </motion.p>
+          Full Stack AI Engineer
+        </motion.h1>
 
-        <motion.h1
+        <motion.p
           custom={2}
           initial="hidden"
           animate="visible"
           variants={fadeUp}
-          className="text-5xl sm:text-7xl font-bold tracking-tight mb-6 leading-[1.05]"
+          className="text-base sm:text-lg text-zinc-400 max-w-2xl mx-auto mb-10 leading-relaxed font-normal"
         >
-          <span className="text-gradient">Mobile &amp; Full-Stack Systems</span>
-          <br />
-          <span className="text-white/90">Engineer</span>
-        </motion.h1>
+          I&apos;m Devansh Gupta. I build multi-agent LLM systems, RAG
+          pipelines, and full-stack web &amp; mobile products with Python,
+          LangGraph, NestJS, Next.js, and React Native.
+        </motion.p>
 
-        <motion.p
+        <motion.div
           custom={3}
           initial="hidden"
           animate="visible"
           variants={fadeUp}
-          className="text-lg text-white/40 max-w-2xl mx-auto mb-12 leading-relaxed font-mono"
-        >
-          MERN Stack &amp; React Native. Building scalable apps, learning DSA &amp; System Design.
-          <br />
-          <span className="text-white/25 text-sm">React Native · Supabase · Firebase · Expo</span>
-        </motion.p>
-
-        <motion.div
-          custom={4}
-          initial="hidden"
-          animate="visible"
-          variants={fadeUp}
-          className="flex flex-wrap items-center justify-center gap-4"
+          className="flex flex-wrap items-center justify-center gap-3.5"
         >
           <a
             href="#work"
-            className="px-6 py-3 rounded-lg bg-blue-600/90 hover:bg-blue-600 text-white text-sm font-semibold transition-all hover:shadow-[0_0_30px_rgba(66,133,244,0.25)] border border-blue-500/30"
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-zinc-100 hover:bg-white text-zinc-950 text-sm font-medium transition-colors"
           >
-            View the Work
+            View Projects
+            <ArrowRight size={15} />
           </a>
           <a
             href="/Devansh_Gupta_Resume.pdf"
             download
-            className="flex items-center gap-2 px-6 py-3 rounded-lg glass border border-emerald-500/30 text-emerald-400/80 hover:text-emerald-400 hover:border-emerald-500/60 text-sm font-mono transition-all"
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl glass-button text-zinc-200 hover:text-white text-sm font-medium transition-all"
           >
-            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-              <polyline points="7 10 12 15 17 10" />
-              <line x1="12" y1="15" x2="12" y2="3" />
-            </svg>
+            <Download size={14} />
             Download Resume
           </a>
           <a
             href="https://github.com/igdevansh09"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-2 px-6 py-3 rounded-lg glass border border-white/10 text-white/50 hover:text-white/90 text-sm font-mono transition-all"
+            className="inline-flex items-center gap-2 px-5 py-3 rounded-xl glass-button text-zinc-300 hover:text-white text-sm font-medium transition-all"
           >
-            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z" />
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+            >
+              <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
             </svg>
             igdevansh09
           </a>
@@ -107,18 +103,11 @@ export function Hero() {
       </div>
 
       <div
-        className="absolute bottom-0 left-0 right-0 h-32 pointer-events-none"
-        style={{ background: "linear-gradient(to bottom, transparent, hsl(240,10%,4%))" }}
+        className="absolute bottom-0 left-0 right-0 h-28 pointer-events-none"
+        style={{
+          background: "linear-gradient(to bottom, transparent, #09090b)",
+        }}
       />
-
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 2.2, duration: 1 }}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 text-white/20 font-mono text-xs flex flex-col items-center gap-2"
-      >
-        <div className="w-px h-8 bg-gradient-to-b from-white/20 to-transparent" />
-      </motion.div>
     </section>
   );
 }
