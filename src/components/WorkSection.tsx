@@ -3,7 +3,48 @@ import { motion } from "framer-motion";
 import { ProjectModal, type ProjectDetail } from "./ProjectModal";
 
 const PROJECTS: (ProjectDetail & { tags: string[]; year: string; status: string })[] = [
-  {
+    {
+    title: "MAP",
+    subtitle: "Multi-agent AI workspace for chat, web research, and code generation",
+    description:
+      "MAP (Multi-Agent Platform) is a full-stack AI workspace. A LangGraph router sends each prompt to a chat, web-search, or coding agent, or the user can pick one. The backend is an Express API gateway with separate auth, chat, and agent services, backed by MongoDB and Redis. Generated code opens as editable files in Monaco with a sandboxed live preview.",
+    role: "Solo Developer",
+    period: "2026 – Present",
+    tags: ["LangGraph", "Microservices", "React"],
+    year: "2026",
+    status: "Active",
+    githubUrl: "https://github.com/igdevansh09/MAP--Multi-Agent-Platform-",
+    demoUrl: "https://www.youtube.com/watch?v=mL4RQrMoM_Q",
+    techStack: [
+      { label: "React", color: "#61dafb" },
+      { label: "Node.js", color: "#5fa04e" },
+      { label: "Express", color: "#ffffff" },
+      { label: "LangGraph", color: "#2dd4bf" },
+      { label: "MongoDB", color: "#47a248" },
+      { label: "Redis", color: "#ff4438" },
+      { label: "Firebase Auth", color: "#ff6d00" },
+      { label: "Docker", color: "#2496ed" },
+    ],
+    challenges: [
+      {
+        title: "Routing each prompt to the right agent",
+        description:
+          "A LangGraph state graph starts at a router node. In Auto mode an LLM picks chat, search, or coding, and unrecognised answers fall back to chat. Search results are passed to the chat agent as untrusted reference material, with a prompt rule to ignore instructions inside them.",
+      },
+      {
+        title: "Previewing AI-generated code safely",
+        description:
+          "Generated code runs in an iframe with allow-scripts but no allow-same-origin, plus a restrictive Content Security Policy that blocks network requests, external resources, and forms.",
+      },
+    ],
+    metrics: [
+      "API gateway plus auth, chat, and agent services, run with Docker Compose",
+      "Redis-backed sessions in HTTP-only, SameSite=Strict cookies",
+      "Conversations and messages scoped to each user in MongoDB",
+      "Tavily web search with source results and image thumbnails",
+    ],
+  },
+  ,{
     title: "Orbit",
     subtitle: "Exclusive community platform for NSUT students",
     description:
