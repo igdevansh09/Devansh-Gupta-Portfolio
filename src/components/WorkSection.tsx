@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 import { ProjectModal, type ProjectDetail } from "./ProjectModal";
 
 const PROJECTS: (ProjectDetail & { tags: string[]; year: string; status: string })[] = [
-    {
+  {
     title: "MAP",
     subtitle: "Multi-agent AI workspace for chat, web research, and code generation",
     description:
@@ -44,51 +44,11 @@ const PROJECTS: (ProjectDetail & { tags: string[]; year: string; status: string 
       "Tavily web search with source results and image thumbnails",
     ],
   },
-  ,{
-    title: "Orbit",
-    subtitle: "Exclusive community platform for NSUT students",
-    description:
-      "Orbit is the go-to platform for NSUT students to share real interview experiences, track online assessment patterns across companies, and get placement-ready together. Built with React Native and Expo for cross-platform mobile, backed by Supabase for real-time data and authentication. The feed, post, and reaction system is built on Supabase's Postgres realtime subscriptions, giving users a live, Reddit-style experience on mobile.",
-    role: "Solo Developer",
-    period: "2026 – Present",
-    tags: ["React Native", "Expo", "Supabase"],
-    year: "2026",
-    status: "Active",
-    githubUrl: "https://github.com/igdevansh09/Orbit",
-    demoUrl: "https://youtube.com/shorts/zClmFVKyZWM?si=_eyQl6Zt4D7lF7P_",
-    apkUrl: "https://github.com/igdevansh09/Orbit/releases/download/apps/Orbit.apk",
-    techStack: [
-      { label: "React Native", color: "#61dafb" },
-      { label: "Expo", color: "#ffffff" },
-      { label: "Supabase", color: "#3ecf8e" },
-      { label: "Zustand", color: "#f59e0b" },
-      { label: "PostgreSQL", color: "#336791" },
-      { label: "JavaScript", color: "#f7df1e" },
-    ],
-    challenges: [
-      {
-        title: "Real-time feed without polling overhead",
-        description:
-          "Classic REST polling every few seconds burned mobile data and battery. Migrated to Supabase Realtime channel subscriptions on the posts table. New posts and reactions push to connected clients instantly with zero extra network round-trips, and the client reconciles optimistic updates on the fly.",
-      },
-      {
-        title: "AI data extraction via Edge Functions",
-        description:
-          "Used a custom Supabase Edge Function (extract-interview-data) to parse unstructured interview stories into structured, queryable data points — Company, Role, Compensation, Difficulty. Runs on Deno with zero cold-start infrastructure to manage.",
-      },
-    ],
-    metrics: [
-      "Live real-time feed with Supabase channel subscriptions",
-      "AI moderation via auto-moderate-post Edge Function",
-      "Role-scoped content via PostgreSQL RLS — zero middleware layer",
-      "Expo Go + EAS Build pipeline for rapid deployment iteration",
-    ],
-  },
   {
     title: "Loop",
-    subtitle: "AI-powered hackathon matchmaking via GitHub vectorization",
+    subtitle: "AI-powered hackathon matchmaking from GitHub profiles",
     description:
-      "Loop replaces the usual self-reported resume system for hackathon team formation. Instead of asking people to describe their skills, it pulls their GitHub profile, vectorizes it with Google Gemini embeddings, and stores the vectors in Supabase pgvector. The matchmaking engine runs a cosine similarity search against all stored profiles to surface teammates whose actual code history complements yours — not just what they claim to know.",
+      "Loop replaces self-reported resumes in hackathon team formation. It reads your GitHub profile, has Gemini write a structured assessment, stores it as an embedding in Supabase pgvector, and matches you with teams based on their requirements.",
     role: "Solo Developer",
     period: "2026 – Present",
     tags: ["React Native", "AI/ML", "Supabase pgvector"],
@@ -107,28 +67,102 @@ const PROJECTS: (ProjectDetail & { tags: string[]; year: string; status: string 
     ],
     challenges: [
       {
-        title: "Meaningful GitHub profile vectorization",
+        title: "Turning a GitHub profile into a vector",
         description:
-          "Raw GitHub stats (stars, forks) are noise. Built a preprocessing pipeline that extracts repo language distribution, commit frequency, topic tags, and README summaries, then constructs a structured prompt fed to Gemini's embedding API. The resulting vectors capture engineering DNA, not vanity metrics.",
+          "An Edge Function collects recent repo metadata, plus language breakdown and README snippets from the top three repos. Gemini returns a structured assessment, which is embedded into a 768-dimension vector.",
       },
       {
-        title: "Fast cosine similarity at scale with pgvector",
+        title: "Handling model limits and bad output",
         description:
-          "Supabase pgvector's ivfflat index made k-NN queries over thousands of profiles complete in under 50ms. The match query runs as a single Postgres RPC call, keeping the mobile client thin and network round-trips to one per search.",
+          "Profile generation requests JSON output, retries with exponential backoff when Gemini returns 429 or 503, and rejects responses that fail to parse.",
       },
     ],
     metrics: [
-      "GitHub profile → embedding pipeline with Google Gemini API",
-      "pgvector cosine similarity search — sub-50ms on thousands of profiles",
-      "Tinder-style swipe interface built with Reanimated + Gesture Handler",
-      "TypeScript end-to-end with strict Supabase type generation",
+      "GitHub profile to embedding pipeline with the Gemini API",
+      "Team matching through a single Postgres RPC call",
+      "Swipe interface for browsing matched teams",
+      "Live on Google Play Store",
+    ],
+  },
+  {
+    title: "AI Video Assistant",
+    subtitle: "Summarise and chat with videos and meeting recordings",
+    description:
+      "Takes a YouTube link or a local audio or video file, transcribes it, and returns a title, summary, action items, decisions and open questions. You can then chat with the transcript through a RAG pipeline. English is transcribed with Whisper and Hinglish with Sarvam AI.",
+    role: "Solo Developer",
+    period: "2026",
+    tags: ["Python", "RAG", "LangChain"],
+    year: "2026",
+    status: "Complete",
+    githubUrl: "https://github.com/igdevansh09/ai-video-assistant",
+    techStack: [
+      { label: "Python", color: "#4b8bbe" },
+      { label: "LangChain", color: "#2dd4bf" },
+      { label: "ChromaDB", color: "#f59e0b" },
+      { label: "Mistral", color: "#ff7000" },
+      { label: "Whisper", color: "#a3a3a3" },
+      { label: "Streamlit", color: "#ff4b4b" },
+    ],
+    challenges: [
+      {
+        title: "Summarising long transcripts",
+        description:
+          "The transcript is split into overlapping chunks, each chunk is summarised on its own, and the partial summaries are combined into one (map-reduce).",
+      },
+      {
+        title: "Transcribing long and mixed-language audio",
+        description:
+          "Audio is cut into 10-minute chunks. For Hinglish, each chunk is cut again into 25-second pieces before being sent to Sarvam's speech-to-text-translate API.",
+      },
+    ],
+    metrics: [
+      "Transcript chat using Chroma and all-MiniLM-L6-v2 embeddings",
+      "System prompt limits answers to the retrieved transcript context",
+      "YouTube and local file input via yt-dlp and pydub",
+      "Web app and command-line interface",
+    ],
+  },
+  {
+    title: "Low-Light Face Anti-Spoofing",
+    subtitle: "Liveness detection and face verification research prototype",
+    description:
+      "A B.Tech project that checks whether a face is live before matching it against a reference photo. A pretrained MiniFASNet ensemble handles liveness, UniFace detects faces, and ArcFace embeddings are compared by cosine similarity. It runs in Streamlit and can simulate low light.",
+    role: "B.Tech Team Project",
+    period: "2026",
+    tags: ["Computer Vision", "PyTorch", "Python"],
+    year: "2026",
+    status: "Prototype",
+    githubUrl: "https://github.com/igdevansh09/low-light-fas",
+    techStack: [
+      { label: "Python", color: "#4b8bbe" },
+      { label: "PyTorch", color: "#ee4c2c" },
+      { label: "OpenCV", color: "#5c9ded" },
+      { label: "UniFace", color: "#a78bfa" },
+      { label: "Streamlit", color: "#ff4b4b" },
+    ],
+    challenges: [
+      {
+        title: "Checking liveness before identity",
+        description:
+          "Identity is matched only when the liveness score clears an adjustable threshold. Otherwise the frame is rejected or another one is requested.",
+      },
+      {
+        title: "Measuring results by lighting condition",
+        description:
+          "An evaluation script reports APCER, BPCER and ACER for each lighting level, plus identity FAR and FRR, and can compare runs with and without CLAHE.",
+      },
+    ],
+    metrics: [
+      "Still image upload and live browser camera verification",
+      "Adjustable liveness and similarity thresholds",
+      "pytest tests for the pipeline and evaluation code",
     ],
   },
   {
     title: "Brain Plus Academy",
     subtitle: "Full-stack coaching institute management app",
     description:
-      "Brain Plus Academy digitises the day-to-day operations of a coaching institute. Admins manage enrolment and fee collection; teachers log attendance and upload study material; students track their progress and view content — all from a single React Native (Expo) app backed by Firebase. RBAC is implemented at the Firebase Security Rules layer, so each role only ever reads and writes its own data.",
+      "Brain Plus Academy digitises the day-to-day operations of a coaching institute. Admins manage enrolment and fees, teachers log attendance and upload study material, and students track their progress, all from one React Native (Expo) app backed by Firebase.",
     role: "Lead Developer",
     period: "2025 – 2026",
     tags: ["React Native", "Firebase", "RBAC"],
@@ -143,25 +177,26 @@ const PROJECTS: (ProjectDetail & { tags: string[]; year: string; status: string 
       { label: "Firebase Firestore", color: "#ffca28" },
       { label: "Firebase Auth", color: "#ff6d00" },
       { label: "Firebase Storage", color: "#ffca28" },
+      { label: "Cloud Functions", color: "#4285f4" },
       { label: "NativeWind", color: "#38bdf8" },
       { label: "JavaScript", color: "#f7df1e" },
     ],
     challenges: [
       {
-        title: "Role-based access across three distinct user types",
+        title: "Role-based access for three user types",
         description:
-          "Admins, teachers, and students have entirely different data needs and write permissions. Implemented Firebase Security Rules that gate every read/write on a role claim stored in the user's custom token. No shared collection paths — each role operates on separate subcollections, eliminating accidental cross-role data leakage.",
+          "Cloud Functions store each user's role and verification status as Firebase custom claims. New sign-ups stay unverified until approved.",
       },
       {
-        title: "Offline-first attendance logging for low-connectivity classrooms",
+        title: "Running side effects on the server",
         description:
-          "Firebase's offline persistence handles reads, but batch writes needed explicit queuing for reliable sync. Built an AsyncStorage-backed attendance queue that flushes to Firestore when connectivity is restored, using Firestore transactions to prevent duplicate records on retry.",
+          "Firestore triggers send push notifications for fees, attendance, notices, test results and leave requests, and clean up related data when records are deleted.",
       },
     ],
     metrics: [
-      "Three distinct roles: Admin, Teacher, Student — enforced at Firebase Security Rules",
-      "Offline-first attendance sync with AsyncStorage queue + Firestore transactions",
-      "Atomic fee ledger writes via Firestore batch operations",
+      "Three roles: Admin, Teacher and Student",
+      "Monthly fee generation through a callable Cloud Function",
+      "Push notifications through Firebase Cloud Messaging",
       "Live on Google Play Store",
     ],
   },
@@ -207,7 +242,7 @@ export function WorkSection() {
           </span>
           <h2 className="text-4xl font-bold text-white mb-4">The Real Work</h2>
           <p className="text-white/40 text-lg max-w-xl">
-            Production systems and shipped code. Explore each project for the full engineering breakdown.
+            Shipped apps and AI systems. Explore each project for the full engineering breakdown.
           </p>
         </motion.div>
 
